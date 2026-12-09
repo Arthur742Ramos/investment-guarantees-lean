@@ -131,8 +131,9 @@ taken from either paper. It is in `SinglePlayer.lean`, for one bidder `n` with `
 fixed, and the choice function `f(w) = xₙ(w, v₋ₙ, A)`.
 
 1. *Lines.* Moving only coordinate `o`, weak monotonicity makes `{r : f selects o}` an upper set.
-   Its infimum is a threshold. If `f` selects `o` somewhere on the line, `F(r) = max(r − threshold, 0)`,
-   the integral of `[f = o]` along the line; otherwise `F = 0`. No measure theory is needed.
+   Its infimum is a threshold. If `f` selects `o` somewhere on the line,
+   `F(r) = max(r − threshold, 0)`, the integral of `[f = o]` along the line; otherwise `F = 0`.
+   No measure theory is needed.
 2. *Rectangles.* Moving coordinate `a` then `b` changes `F` by the same total as moving `b` then
    `a` (`rect_J`). Inside the rectangle, a point where `f` selects neither `a` nor `b` lies weakly
    left of every point selecting `a` and weakly below every point selecting `b`, and points
@@ -170,8 +171,8 @@ and they hold because values are nonnegative.
   Bidder `A` can invest `200` to raise its value to `200 + 2ε`. The paper only says `ε > 0`.
   `ε < 148.5` is the cutoff for the satisficing rule to pack `A` and `B` before the investment and
   only `A` after it; it is not a bound taken from the welfare figures. The formal statements take
-  `0 < ε ≤ 1`, which suffices because the paper's point is the limit `ε → 0`. The conclusions hold for **every** payment rule making the algorithm truthful, not
-  only the threshold rule. Bidder `A` is packed with and without the investment, so by the taxation
+  `0 < ε ≤ 1`, which suffices because the paper's point is the limit `ε → 0`. The conclusions
+  hold for **every** payment rule making the algorithm truthful, not only the threshold rule. Bidder `A` is packed with and without the investment, so by the taxation
   principle it pays the same price either way.
 * **"Guarantee" as "the largest β"** is stated with `IsGreatest` over `β ∈ [0, 1]`: `99/100` for
   allocation and `0` for investment. The exact-99% statement and the zero-investment statement are

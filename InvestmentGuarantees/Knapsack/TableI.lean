@@ -18,8 +18,7 @@ to `200 + 2ε`.
 
 For `0 < ε ≤ 1` (the paper says `ε > 0`; `ε < 148.5` is the cutoff for packing `A` and `B`
 before the investment and only `A` after it, and `ε ≤ 1` suffices as `ε → 0`), for every
-tie-breaking rule and **every** payment rule `p` making the satisficing
-algorithm truthful:
+tie-breaking rule and **every** payment rule `p` making the satisficing algorithm truthful:
 * `A` is packed both without and with the investment, so (taxation principle) it pays the same
   price, and the investment is strictly profitable: it is the unique best response;
 * `W̄_x(ω_ε) = 2ε` and `W̄*(ω_ε) = 1 + 2ε` (`tableI_welfare`);

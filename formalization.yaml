@@ -227,15 +227,13 @@ fidelity:
   divergences: >-
     Fixed finite types of bidders and outcomes per problem (each instance of the paper has fixed
     bidders and outcomes; an investment instance may have a different feasible set A(s) in each
-    state s). Value sets are nonempty closed
-    order-connected subsets of [0, oo). Investment sets are indexed by a finite type and state
+    state s). Value sets are nonempty closed order-connected subsets of [0, oo). Investment sets are indexed by a finite type and state
     spaces are finite types in universe 0. Payments are explicit: the Section 2.4 theorems assume
     weak monotonicity and a payment rule making the mechanism truthful. Lemma 2.2 supplies such a
     rule for every weakly monotone algorithm, and akllm_corollary_2_11_weaklyMonotone states
     Corollary 2.11 with weak monotonicity only: a truthful payment rule exists, and the three
     conditions are equivalent for every truthful payment rule. Table I is stated for 0 < e <= 1,
-    which suffices since the paper lets e tend to 0. The satisficing
-    algorithm is formalized for an arbitrary tie-breaking rule. The knapsack problem requires
+    which suffices since the paper lets e tend to 0. The satisficing algorithm is formalized for an arbitrary tie-breaking rule. The knapsack problem requires
     positive sizes, each at most the capacity, and a nonnegative capacity.
 
 review:
