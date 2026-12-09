@@ -21,7 +21,8 @@ Claude Code (an AI agent); see "Provenance" below.
 | Paper | Lean | File |
 |---|---|---|
 | Lemma 2.2, easy direction (truthful ⇒ weakly monotone) | `Truthful.weaklyMonotone` | `Mechanism.lean` |
-| Lemma 2.2, both directions, for the knapsack problem (threshold payments are truthful for every weakly monotone algorithm) | `Knapsack.weaklyMonotone_iff_exists_truthful`, `Knapsack.truthful_thresholdPayment` | `Knapsack/Basic.lean` |
+| **Lemma 2.2**, both directions, for every problem (weak monotonicity ⇒ some payment rule is truthful) | `weaklyMonotone_iff_exists_truthful`, `truthful_truthfulPayment`; single-bidder core `SinglePlayer.exists_potential` | `Implementability.lean`, `SinglePlayer.lean` |
+| Lemma 2.2 for the knapsack problem, with threshold payments | `Knapsack.weaklyMonotone_iff_exists_truthful`, `Knapsack.truthful_thresholdPayment` | `Knapsack/Basic.lean` |
 | Lemma 2.3, consequence used by the paper (the guarantee does not depend on the truthful payment rule) | `invApprox_iff_of_truthful`, `boundedConfirming_iff_of_truthful`, `xcone_iff_of_truthful`, taxation principle `Truthful.payment_eq_of_outcome_eq` | `Main.lean`, `Mechanism.lean` |
 | Proposition 2.5 | `allocApprox_of_invApprox` | `Main.lean` |
 | **Theorem 2.6** (uncertainty does not change the guarantee) | `invApprox_iff_certainInvApprox` | `Main.lean` |
@@ -29,7 +30,7 @@ Claude Code (an AI agent); see "Provenance" below.
 | Lemma A.7 (threshold-free form) | `certainInvApprox_iff_pivotalBound` | `Main.lean`, `Pivotal.lean` |
 | **Theorem 2.9** | `bounded_of_certainInvApprox` (the proof gives the bound for every change, `externality_bound_of_certain`) | `Main.lean`, `Pivotal.lean` |
 | **Theorem 2.10** | `certainInvApprox_of_bounded` | `Main.lean`, `Pivotal.lean` |
-| **Corollary 2.11** | `corollary_2_11` (`List.TFAE`); for knapsack with weak monotonicity as the only hypothesis: `Knapsack.corollary_2_11_knapsack` | `Main.lean`, `Knapsack/Basic.lean` |
+| **Corollary 2.11**, as stated (weak monotonicity is the only hypothesis) | `corollary_2_11_of_weaklyMonotone`; for a given truthful mechanism: `corollary_2_11` (`List.TFAE`); knapsack with threshold payments: `Knapsack.corollary_2_11_knapsack` | `Implementability.lean`, `Main.lean`, `Knapsack/Basic.lean` |
 | **Theorem 2.13** (XCONE + allocative ⇒ investment) | `invApprox_of_xcone`, `invApprox_iff_allocApprox_of_xcone` | `Main.lean` |
 | §1.1 satisficing rule: monotone | `Knapsack.satisficing_weaklyMonotone` | `Knapsack/Satisficing.lean` |
 | §1.1: its threshold auction is truthful | `Knapsack.satisficing_truthful` | `Knapsack/Satisficing.lean` |
@@ -40,7 +41,10 @@ Claude Code (an AI agent); see "Provenance" below.
 
 Names are in the namespace `InvestmentGuarantees` (knapsack results in
 `InvestmentGuarantees.Knapsack`, Table I in `InvestmentGuarantees.Knapsack.TableI`).
-`Challenge.lean` restates 20 of these results as `akllm_*` theorems for Comparator.
+`Challenge.lean` restates 22 of these results as `akllm_*` theorems for Comparator.
+With both `InvestmentGuarantees` and `InvestmentGuarantees.Knapsack` open, the names
+`weaklyMonotone_iff_exists_truthful` of the general and the knapsack Lemma 2.2 are ambiguous;
+write them qualified.
 
 ## Model and semantic restrictions
 
@@ -72,22 +76,74 @@ The definitions are in `InvestmentGuarantees/Basic.lean` and `InvestmentGuarante
   every instance, whoever invests and for every finite state space (any `S : Type`).
   `CertainInvApprox` is the same condition restricted to `Fintype.card S = 1`.
 
-### The payment rule, and the one hypothesis that differs from the paper
+### The payment rule
 
 The paper defines `BR` (and hence the investment guarantee) through "some truthful mechanism
 `(x, p)`". It then drops `p`, relying on Lemma 2.3 (prices are threshold prices plus a term that
 does not depend on the bidder's report). Here `p` is an explicit argument.
 
-* Every theorem of Section 2.4 assumes `WeaklyMonotone x` **and** a payment rule `p` with
-  `Truthful x p`. It concludes the statement for the mechanism `(x, p)`.
+* The theorems of Section 2.4 in `Main.lean` assume `WeaklyMonotone x` and a payment rule `p`
+  with `Truthful x p`. They conclude the statement for the mechanism `(x, p)`.
 * The result does not depend on which truthful `p` is used (`invApprox_iff_of_truthful`), so
   "the" investment guarantee of `x` is well defined.
-* **Pending.** For a general problem, the library does not prove that every weakly monotone
-  algorithm has a truthful payment rule. That is the existence direction of Lemma 2.2, a result
-  the paper cites from Saks and Yu (2005) and Lavi, Mu'alem and Nisan (2003). So the general
-  `corollary_2_11` has the hypothesis "`(x, p)` is truthful", where the paper has only "`x` is
-  weakly monotone". For the knapsack problem (and so for Section 1.1) this direction **is**
-  proved, and `Knapsack.corollary_2_11_knapsack` assumes only weak monotonicity.
+* **Lemma 2.2 is proved in both directions for every problem** (`weaklyMonotone_iff_exists_truthful`).
+  `truthfulPayment x` is an explicit payment rule, and `truthful_truthfulPayment` shows that it
+  makes every weakly monotone `x` truthful. The value sets may be bounded or unbounded intervals
+  and may be single points. Ties are broken arbitrarily, and outcomes a bidder never receives
+  need no special treatment.
+
+#### Corollary 2.11 as stated in the paper
+
+The paper's statement is "for any weakly monotone algorithm `x` and any `β ∈ [0, 1]`, the
+following are equivalent: (1) `x` is a β-approximation for investment, (2) `x` is a
+β-approximation for certain investment, (3) `x` has β-bounded confirming externalities". (1) and
+(3) are defined relative to "some truthful mechanism `(x, p)`". The Lean statement
+`corollary_2_11_of_weaklyMonotone` (Comparator: `akllm_corollary_2_11_weaklyMonotone`) is:
+
+```lean
+theorem corollary_2_11_of_weaklyMonotone {x : Algorithm P} (hW : WeaklyMonotone x) {β : ℝ}
+    (hβ0 : 0 ≤ β) (hβ1 : β ≤ 1) :
+    (∃ p : PaymentRule N O, Truthful x p) ∧ ∀ p : PaymentRule N O, Truthful x p →
+      [InvApprox x p β, CertainInvApprox x p β, BoundedConfirmingExternalities x p β].TFAE
+```
+
+* The only hypothesis on `x` is weak monotonicity, as in the paper.
+* The first conjunct is Lemma 2.2: "some truthful mechanism `(x, p)`" exists, so the notions in
+  (1)–(3) are not vacuous.
+* The second conjunct proves the equivalence for **every** truthful `p`. This covers whichever
+  truthful mechanism the reader fixes. Together with `invApprox_iff_of_truthful`, it is the
+  paper's statement with `p` suppressed.
+* `Problem`, `Algorithm`, `WeaklyMonotone`, `Truthful`, `InvApprox`, `CertainInvApprox` and
+  `BoundedConfirmingExternalities` are the definitions described above. Comparator compares them
+  with the Challenge copies, value included.
+
+#### How the existence direction is proved
+
+The paper cites Lemma 2.2 from Lavi, Mu'alem and Nisan (2003) and Saks and Yu (2005). Footnote 5
+notes that sufficiency holds because `Vₙ` is convex. Saks and Yu prove it for every convex domain
+using closures of the outcome regions, straight paths and a minimal-perimeter triangle. The
+Lean proof uses a shorter route that exploits the product structure `Vₙ = ∏ₒ Vₙₒ`. It is not
+taken from either paper. It is in `SinglePlayer.lean`, for one bidder `n` with `v₋ₙ` and `A`
+fixed, and the choice function `f(w) = xₙ(w, v₋ₙ, A)`.
+
+1. *Lines.* Moving only coordinate `o`, weak monotonicity makes `{r : f selects o}` an upper set.
+   Its infimum is a threshold, and `F(r) = (r − threshold)⁺` is the integral of `[f = o]` along
+   the line. No measure theory is needed.
+2. *Rectangles.* Moving coordinate `a` then `b` changes `F` by the same total as moving `b` then
+   `a` (`rect_J`). Inside the rectangle, a point where `f` selects neither `a` nor `b` lies weakly
+   left of every point selecting `a` and weakly below every point selecting `b`, and points
+   selecting `a` have larger `vₐ − v_b` than points selecting `b`. These three facts are
+   instances of weak monotonicity. `rect_ineq` turns them into an identity between the four
+   thresholds on the sides of the rectangle.
+3. *Potential.* `Uₙ(w)` moves each coordinate once from a base point in `Vₙ`. By step 2,
+   changing any single coordinate of `w` changes `Uₙ` by exactly the line integral
+   (`potential_move`).
+4. *Truthfulness.* `Uₙ(u) + (w − u)·e_{f(u)} ≤ Uₙ(w)` for all `u, w ∈ Vₙ`
+   (`potential_subgrad`), by induction on the number of coordinates where `u` and `w` differ.
+   Bidder `n` pays `vₙ·xₙ(v, A) − Uₙ(vₙ)`. The inequality is exactly truthfulness.
+
+Closedness of the intervals is not used. Lower bounds are needed only to define the thresholds,
+and they hold because values are nonnegative.
 * The paper's footnote 6 sets aside infinite thresholds. The proofs here never need the threshold
   vector to be finite: the zero-utility type is the lowest point of `Vₙ`, and a threshold vector is
   built only inside the proof of Theorem 2.10. So no finiteness assumption is added.
@@ -129,8 +185,8 @@ The proofs follow the paper. Two Lean-specific choices are worth flagging.
 ## Not formalized
 
 Theorem 2.4 (zero externalities ⇔ maximal-in-range), Propositions 2.15–2.18 (non-bossiness and
-combinations), Proposition 2.21 (multiple investors), Section 3 (greedy and FPTAS algorithms), and
-the general existence direction of Lemma 2.2 (see "Pending" above).
+combinations), Proposition 2.21 (multiple investors) and Section 3 (greedy and FPTAS
+algorithms).
 
 ## Layout and checks
 
