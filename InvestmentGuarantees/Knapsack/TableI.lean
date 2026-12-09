@@ -16,9 +16,9 @@ Table I of the paper: three bidders `A, B, C` (here `0, 1, 2`), capacity `1`, si
 `0.4, 0.6, 0.5` and values `ε, 1, 0.5`. Bidder `A` can invest `200` to raise its value from `ε`
 to `200 + 2ε`.
 
-For `0 < ε ≤ 1` (the paper says `ε > 0`; the computation below needs `ε < 148.5`, and we use
-`ε ≤ 1`), for every tie-breaking rule and **every** payment rule `p` making the satisficing
-algorithm truthful:
+For `0 < ε ≤ 1` (the paper says `ε > 0`; `ε < 148.5` is the cutoff for packing `A` and `B`
+before the investment and only `A` after it, and `ε ≤ 1` suffices as `ε → 0`), for every
+tie-breaking rule and **every** payment rule `p` making the satisficing algorithm truthful:
 * `A` is packed both without and with the investment, so (taxation principle) it pays the same
   price, and the investment is strictly profitable: it is the unique best response;
 * `W̄_x(ω_ε) = 2ε` and `W̄*(ω_ε) = 1 + 2ε` (`tableI_welfare`);
