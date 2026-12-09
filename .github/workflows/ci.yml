@@ -1,0 +1,45 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          test: true
+      - name: No sorry / admit / axiom declarations
+        run: scripts/check_no_sorry.sh
+      - name: Challenge.lean and Solution.lean are generated from the library
+        run: |
+          python3 scripts/make_challenge.py
+          git diff --exit-code Challenge.lean Solution.lean
+      - name: Every Lean source is a module; Challenge imports only Mathlib
+        run: |
+          missing=$(git ls-files '*.lean' | while read -r f; do
+            grep -qE '^module[[:space:]]*$' "$f" || echo "$f"; done)
+          if [ -n "$missing" ]; then echo "::error::missing module header: $missing"; exit 1; fi
+          bad=$(grep -E '^(public[[:space:]]+)?import[[:space:]]' Challenge.lean | grep -vE 'import[[:space:]]+Mathlib(\.|[[:space:]]*$)' || true)
+          if [ -n "$bad" ]; then echo "::error::Challenge.lean imports outside Mathlib: $bad"; exit 1; fi
+
+  comparator:
+    # Separate gate: Comparator challenge/solution check (sandboxed, standard axioms only).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install bubblewrap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          # Ubuntu 24.04 runners restrict unprivileged user namespaces through AppArmor.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          test: false
+          build-args: "InvestmentGuarantees Solution"
+      - name: lake comparator
+        run: lake comparator

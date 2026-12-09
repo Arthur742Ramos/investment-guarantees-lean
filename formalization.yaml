@@ -1,0 +1,256 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Algorithmic mechanism design with investment: investment guarantees (Akbarpour, Kominers, Li, Li and Milgrom 2023)"
+  description: >-
+    A Lean 4 / Mathlib formalization of the investment-guarantee results of Akbarpour,
+    Kominers, K. M. Li, S. Li and Milgrom, "Algorithmic Mechanism Design With Investment"
+    (Econometrica 2023). For finitely many bidders and outcomes, values in products of closed
+    intervals of the nonnegative reals, an arbitrary family of feasible sets, and a deterministic
+    algorithm in a truthful mechanism, it proves Proposition 2.5, Theorem 2.6 (investment under
+    finite-state uncertainty has the same guarantee as certain investment), Proposition 2.7,
+    Theorems 2.9 and 2.10, Corollary 2.11 (beta-approximation for investment, for certain
+    investment, and beta-bounded confirming externalities are equivalent) and Theorem 2.13
+    (XCONE plus a beta allocative guarantee gives a beta investment guarantee), and that these
+    notions do not depend on the truthful payment rule. For the knapsack problem it proves that
+    threshold payments make every weakly monotone algorithm truthful, so Corollary 2.11 holds
+    there with weak monotonicity as the only hypothesis. For the satisficing algorithm of
+    Section 1.1 (any tie-breaking) it proves monotonicity, truthfulness of the threshold auction,
+    an allocative guarantee of at least 99% (exactly 99% on three bidders), the Table I
+    computation in every truthful mechanism (net welfare 2e against an optimum 1 + 2e), and an
+    investment guarantee of exactly 0. All statements are proved without sorry and use only
+    propext, Classical.choice and Quot.sound.
+  authors:
+    - "Arthur Freitas Ramos"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Arthur Freitas Ramos"
+
+classification:
+  arxiv: ["econ.TH", "cs.GT"]
+  msc2020: ["91B26", "68W25", "90C27"]
+
+sources:
+  - title: "Algorithmic Mechanism Design With Investment"
+    authors:
+      - "Mohammad Akbarpour"
+      - "Scott Duke Kominers"
+      - "Kevin Michael Li"
+      - "Shengwu Li"
+      - "Paul Milgrom"
+    id: "doi:10.3982/ECTA19559"
+    type: "article"
+    location: "Econometrica 91(6), 1969-2003 (2023); Section 1.1 (Table I), Section 2 (Proposition 2.5, Theorem 2.6, Proposition 2.7, Theorems 2.9 and 2.10, Corollary 2.11, Theorem 2.13) and the Appendix proofs of Theorems 2.6 and 2.10 (Lemma A.7). Author version: https://web.stanford.edu/~mohamwad/InvestmentIncentives.pdf"
+    relationship: "formalizes"
+    note: >-
+      All economic statements are the authors'. The proofs follow the paper. Lean-specific
+      choices: Lemma A.7 and Theorem 2.6 are proved through a threshold-free form of
+      beta-pivotality, in which the lowest point of the bidder's value set replaces the threshold
+      type as the zero-utility type; in Theorem 2.10 the threshold vector is built from the price
+      menu of the truthful mechanism, with a finite placeholder for outcomes the bidder never
+      receives, so no finiteness assumption on thresholds is needed (the paper's footnote 6).
+      The paper's statements assume weak monotonicity and use "the" truthful mechanism; here a
+      truthful payment rule is an explicit hypothesis, and the existence direction of Lemma 2.2
+      (Saks and Yu 2005), which the paper cites, is formalized only for the knapsack problem.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Weak Monotonicity Suffices for Truthfulness on Convex Domains"
+    authors:
+      - "Michael Saks"
+      - "Lan Yu"
+    type: "article"
+    location: "Proceedings of the 6th ACM Conference on Electronic Commerce (EC 2005)"
+    relationship: "background"
+    note: >-
+      Cited by the paper for the existence direction of Lemma 2.2. Not formalized in general
+      (formalized only for the knapsack problem, where it is the one-dimensional threshold
+      argument).
+
+status:
+  scope: >-
+    Formalized: Proposition 2.5, Theorem 2.6, Proposition 2.7, Theorems 2.9, 2.10 and 2.13 and
+    Corollary 2.11 for every truthful mechanism with a weakly monotone algorithm; independence of
+    the truthful payment rule; Lemma 2.2 and Corollary 2.11 with weak monotonicity only, for the
+    knapsack problem; Section 1.1 and Table I in full. Pending: the existence direction of
+    Lemma 2.2 for general problems, so the general Corollary 2.11 assumes a truthful payment
+    rule. Not formalized: Theorem 2.4, Propositions 2.15-2.18 and 2.21, Section 3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "akllm_lemma_2_2_weaklyMonotone"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_proposition_2_5"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_proposition_2_7"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_theorem_2_6"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_theorem_2_9"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_theorem_2_10"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_corollary_2_11"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_theorem_2_13"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_invApprox_payment_invariant"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_knapsack_threshold_truthful"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_corollary_2_11_knapsack"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_satisficing_monotone"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_satisficing_truthful"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_satisficing_allocApprox"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_satisficing_allocativeGuarantee"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_tableI"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_tableI_thresholdPrice"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_tableI_ratio_tendsto"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_satisficing_not_invApprox"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "akllm_satisficing_investmentGuarantee"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code cloud session with a shell, Lean 4 v4.36.0, Lake and the Mathlib v4.36.0
+        build cache. The agent read the source paper, wrote the Lean definitions, statements and
+        proofs, the tests, the Comparator packaging and this metadata, and checked them by
+        building with Lake, running the axiom audit, and running lake comparator.
+      cost:
+        wall_time: "one agent session"
+        spend_usd: "not tracked"
+        hardware: "cloud sandbox, API-only"
+      prompting_notes: >-
+        The maintainer named the paper and the target results (Section 1.1 and Table I first, then
+        Corollary 2.11 with Theorems 2.6, 2.9, 2.10 and 2.13) and set the constraints: faithful
+        statements, no sorry, no new axioms, documented restrictions, Comparator packaging. The
+        agent chose the formal model and proof strategy and recorded them in the README.
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean code in this repository was produced by an AI agent (Claude Code) under the direction
+    of the maintainer. Correctness of the proofs rests on the Lean kernel and on lake comparator,
+    which checks the Challenge statements and every definition they reach against the library and
+    restricts axioms to propext, Classical.choice and Quot.sound.
+
+fidelity:
+  divergences: >-
+    Fixed finite types of bidders and outcomes per problem (the paper's definitions only compare
+    instances with the same bidders, outcomes and feasible set). Value sets are nonempty closed
+    order-connected subsets of [0, oo). Investment sets are indexed by a finite type and state
+    spaces are finite types in universe 0. Payments are explicit: the Section 2.4 theorems assume
+    weak monotonicity and a payment rule making the mechanism truthful (the paper assumes weak
+    monotonicity and appeals to Lemma 2.2 for existence of such a rule; that existence is proved
+    here only for the knapsack problem). Table I is stated for 0 < e <= 1. The satisficing
+    algorithm is formalized for an arbitrary tie-breaking rule. The knapsack problem requires
+    positive sizes, each at most the capacity, and a nonnegative capacity.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    The agent checked the statements against the source and documented the correspondence and
+    modelling choices in README.md. Machine checks: Lake builds the library and tests; #guard_msgs
+    on #print axioms pins the axiom set of every public theorem; lake comparator accepts
+    Solution.lean against the self-contained Challenge.lean, comparing the statements and every
+    definition they reach, value included. No independent human expert has reviewed statement
+    fidelity, and the source authors have not been consulted.
+
+alignment:
+  namespace: "InvestmentGuarantees"
+  statements:
+    - {source: "Lemma 2.2 (truthful implies weakly monotone)", lean: "akllm_lemma_2_2_weaklyMonotone", module: "Challenge", status: "proved"}
+    - {source: "Proposition 2.5", lean: "akllm_proposition_2_5", module: "Challenge", status: "proved"}
+    - {source: "Proposition 2.7", lean: "akllm_proposition_2_7", module: "Challenge", status: "proved"}
+    - {source: "Theorem 2.6", lean: "akllm_theorem_2_6", module: "Challenge", status: "proved"}
+    - {source: "Theorem 2.9", lean: "akllm_theorem_2_9", module: "Challenge", status: "proved"}
+    - {source: "Theorem 2.10", lean: "akllm_theorem_2_10", module: "Challenge", status: "proved"}
+    - {source: "Corollary 2.11", lean: "akllm_corollary_2_11", module: "Challenge", status: "proved", note: "Hypotheses: weak monotonicity and a truthful payment rule."}
+    - {source: "Theorem 2.13", lean: "akllm_theorem_2_13", module: "Challenge", status: "proved"}
+    - {source: "Lemma 2.3 (consequence: payment-rule independence)", lean: "akllm_invApprox_payment_invariant", module: "Challenge", status: "proved"}
+    - {source: "Lemma 2.2 (existence), knapsack problem", lean: "akllm_knapsack_threshold_truthful", module: "Challenge", status: "proved"}
+    - {source: "Corollary 2.11, knapsack problem, weak monotonicity only", lean: "akllm_corollary_2_11_knapsack", module: "Challenge", status: "proved"}
+    - {source: "Section 1.1 (satisficing rule is monotone)", lean: "akllm_satisficing_monotone", module: "Challenge", status: "proved"}
+    - {source: "Section 1.1 (threshold auction is truthful)", lean: "akllm_satisficing_truthful", module: "Challenge", status: "proved"}
+    - {source: "Section 1.1 (allocative guarantee 99%)", lean: "akllm_satisficing_allocApprox", module: "Challenge", status: "proved"}
+    - {source: "Section 1.1 (allocative guarantee exactly 99%)", lean: "akllm_satisficing_allocativeGuarantee", module: "Challenge", status: "proved"}
+    - {source: "Table I", lean: "akllm_tableI", module: "Challenge", status: "proved"}
+    - {source: "Table I (threshold price 0)", lean: "akllm_tableI_thresholdPrice", module: "Challenge", status: "proved"}
+    - {source: "Table I (inf of 2e/(1+2e) is 0)", lean: "akllm_tableI_ratio_tendsto", module: "Challenge", status: "proved"}
+    - {source: "Section 1.1 (investment guarantee is 0)", lean: "akllm_satisficing_not_invApprox", module: "Challenge", status: "proved"}
+    - {source: "Section 1.1 (investment guarantee exactly 0)", lean: "akllm_satisficing_investmentGuarantee", module: "Challenge", status: "proved"}
+
+acknowledgements: "Built on Lean 4 and Mathlib. Packaging modelled on the maintainer's surplus-triangle-lean repository."

@@ -1,0 +1,49 @@
+# Full Palomar mechanical preflight: runs the exact protected verification job of the pinned
+# PalomarSubmission pipeline against the pushed commit. Advisory only; it does not submit or
+# register anything and holds no Palomar credentials.
+name: Palomar mechanical preflight
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: "Exactly 12 lowercase alphanumeric characters (blank: first 12 characters of the commit SHA)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  request-id:
+    runs-on: ubuntu-latest
+    outputs:
+      value: ${{ steps.id.outputs.value }}
+    steps:
+      - name: Choose and validate the request id
+        id: id
+        env:
+          REQUESTED: ${{ inputs.request_id }}
+        run: |
+          value="${REQUESTED:-${GITHUB_SHA:0:12}}"
+          if [[ ! "$value" =~ ^[a-z0-9]{12}$ ]]; then
+            echo "::error::request_id must be exactly 12 lowercase alphanumeric characters, got '$value'"
+            exit 1
+          fi
+          echo "value=$value" >> "$GITHUB_OUTPUT"
+          echo "Palomar preflight request_id: \`$value\` for commit \`$GITHUB_SHA\`" >> "$GITHUB_STEP_SUMMARY"
+
+  palomar-preflight:
+    needs: request-id
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: ${{ needs.request-id.outputs.value }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
