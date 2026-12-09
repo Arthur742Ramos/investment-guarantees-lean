@@ -225,14 +225,16 @@ automation:
 
 fidelity:
   divergences: >-
-    Fixed finite types of bidders and outcomes per problem (the paper's definitions only compare
-    instances with the same bidders, outcomes and feasible set). Value sets are nonempty closed
+    Fixed finite types of bidders and outcomes per problem (each instance of the paper has fixed
+    bidders and outcomes; an investment instance may have a different feasible set A(s) in each
+    state s). Value sets are nonempty closed
     order-connected subsets of [0, oo). Investment sets are indexed by a finite type and state
     spaces are finite types in universe 0. Payments are explicit: the Section 2.4 theorems assume
     weak monotonicity and a payment rule making the mechanism truthful. Lemma 2.2 supplies such a
     rule for every weakly monotone algorithm, and akllm_corollary_2_11_weaklyMonotone states
     Corollary 2.11 with weak monotonicity only: a truthful payment rule exists, and the three
-    conditions are equivalent for every truthful payment rule. Table I is stated for 0 < e <= 1. The satisficing
+    conditions are equivalent for every truthful payment rule. Table I is stated for 0 < e <= 1,
+    which suffices since the paper lets e tend to 0. The satisficing
     algorithm is formalized for an arbitrary tie-breaking rule. The knapsack problem requires
     positive sizes, each at most the capacity, and a nonnegative capacity.
 
@@ -260,7 +262,7 @@ alignment:
     - {source: "Corollary 2.11 (for a given truthful mechanism)", lean: "akllm_corollary_2_11", module: "Challenge", status: "proved", note: "Hypotheses: weak monotonicity and a truthful payment rule."}
     - {source: "Corollary 2.11 (weak monotonicity only)", lean: "akllm_corollary_2_11_weaklyMonotone", module: "Challenge", status: "proved", note: "A truthful payment rule exists, and the equivalence holds for every truthful payment rule."}
     - {source: "Theorem 2.13", lean: "akllm_theorem_2_13", module: "Challenge", status: "proved"}
-    - {source: "Lemma 2.3 (consequence: payment-rule independence)", lean: "akllm_invApprox_payment_invariant", module: "Challenge", status: "proved"}
+    - {source: "Lemma 2.3 (consequence: payment-rule independence)", lean: "akllm_invApprox_payment_invariant", module: "Challenge", status: "proved", note: "Invariance of the investment guarantee; the library also proves it for bounded confirming externalities and XCONE. No separate theorem that BR is the same."}
     - {source: "Lemma 2.2 (existence), knapsack problem", lean: "akllm_knapsack_threshold_truthful", module: "Challenge", status: "proved"}
     - {source: "Corollary 2.11, knapsack problem, weak monotonicity only", lean: "akllm_corollary_2_11_knapsack", module: "Challenge", status: "proved"}
     - {source: "Section 1.1 (satisficing rule is monotone)", lean: "akllm_satisficing_monotone", module: "Challenge", status: "proved"}

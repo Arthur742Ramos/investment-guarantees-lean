@@ -23,7 +23,7 @@ Claude Code (an AI agent); see "Provenance" below.
 | Lemma 2.2, easy direction (truthful ⇒ weakly monotone) | `Truthful.weaklyMonotone` | `Mechanism.lean` |
 | **Lemma 2.2**, both directions, for every problem (weak monotonicity ⇒ some payment rule is truthful) | `weaklyMonotone_iff_exists_truthful`, `truthful_truthfulPayment`; single-bidder core `SinglePlayer.exists_potential` | `Implementability.lean`, `SinglePlayer.lean` |
 | Lemma 2.2 for the knapsack problem, with threshold payments | `Knapsack.weaklyMonotone_iff_exists_truthful`, `Knapsack.truthful_thresholdPayment` | `Knapsack/Basic.lean` |
-| Lemma 2.3, consequence used by the paper (the guarantee does not depend on the truthful payment rule) | `invApprox_iff_of_truthful`, `boundedConfirming_iff_of_truthful`, `xcone_iff_of_truthful`, taxation principle `Truthful.payment_eq_of_outcome_eq` | `Main.lean`, `Mechanism.lean` |
+| Lemma 2.3, consequence used by the paper: the investment guarantee, β-bounded confirming externalities and XCONE do not depend on the truthful payment rule (no separate theorem that `BR` is the same) | `invApprox_iff_of_truthful`, `boundedConfirming_iff_of_truthful`, `xcone_iff_of_truthful`, taxation principle `Truthful.payment_eq_of_outcome_eq` | `Main.lean`, `Mechanism.lean` |
 | Proposition 2.5 | `allocApprox_of_invApprox` | `Main.lean` |
 | **Theorem 2.6** (uncertainty does not change the guarantee) | `invApprox_iff_certainInvApprox` | `Main.lean` |
 | Proposition 2.7 | `externality_eq_of_confirms` | `Mechanism.lean` |
@@ -56,7 +56,9 @@ The definitions are in `InvestmentGuarantees/Basic.lean` and `InvestmentGuarante
   `V n unpacked = {0}`). `feasible` is a family of feasible sets `A ⊆ O^N`. The instances are all
   `(v, A)` with `A ∈ feasible` and `v ∈ ∏ₙ ∏ₒ V n o`, which is the product structure of
   Assumption 2.1. The paper lets `N` and `O` vary inside one problem. Every definition and result
-  only compares instances with the same `N`, `O` and `A`, so fixing `N` and `O` loses nothing.
+  works with a fixed `N` and `O`: an allocation instance has one feasible set `A`, and an
+  investment instance has one `N` and `O` but a feasible set `A(s) ∈ feasible` that may vary with
+  the state `s`. So fixing `N` and `O` per problem loses nothing.
 * **Algorithm** (`Algorithm P`). A deterministic function with `x v A ∈ A` on every instance.
   Payments are a separate function `p v A n`, paid by `n` to the auctioneer.
 * **Weak monotonicity** (inequality (1)), **truthfulness**, **β-approximation for allocation**,
@@ -85,7 +87,9 @@ does not depend on the bidder's report). Here `p` is an explicit argument.
 * The theorems of Section 2.4 in `Main.lean` assume `WeaklyMonotone x` and a payment rule `p`
   with `Truthful x p`. They conclude the statement for the mechanism `(x, p)`.
 * The result does not depend on which truthful `p` is used (`invApprox_iff_of_truthful`), so
-  "the" investment guarantee of `x` is well defined.
+  "the" investment guarantee of `x` is well defined. The same holds for β-bounded confirming
+  externalities and XCONE (`boundedConfirming_iff_of_truthful`, `xcone_iff_of_truthful`). There is
+  no separate theorem that `BR` is the same for every truthful `p`.
 * **Lemma 2.2 is proved in both directions for every problem** (`weaklyMonotone_iff_exists_truthful`).
   `truthfulPayment x` is an explicit payment rule, and `truthful_truthfulPayment` shows that it
   makes every weakly monotone `x` truthful. The value sets may be bounded or unbounded intervals
@@ -127,14 +131,15 @@ taken from either paper. It is in `SinglePlayer.lean`, for one bidder `n` with `
 fixed, and the choice function `f(w) = xₙ(w, v₋ₙ, A)`.
 
 1. *Lines.* Moving only coordinate `o`, weak monotonicity makes `{r : f selects o}` an upper set.
-   Its infimum is a threshold, and `F(r) = (r − threshold)⁺` is the integral of `[f = o]` along
-   the line. No measure theory is needed.
+   Its infimum is a threshold. If `f` selects `o` somewhere on the line, `F(r) = max(r − threshold, 0)`,
+   the integral of `[f = o]` along the line; otherwise `F = 0`. No measure theory is needed.
 2. *Rectangles.* Moving coordinate `a` then `b` changes `F` by the same total as moving `b` then
    `a` (`rect_J`). Inside the rectangle, a point where `f` selects neither `a` nor `b` lies weakly
    left of every point selecting `a` and weakly below every point selecting `b`, and points
-   selecting `a` have larger `vₐ − v_b` than points selecting `b`. These three facts are
-   instances of weak monotonicity. `rect_ineq` turns them into an identity between the four
-   thresholds on the sides of the rectangle.
+   selecting `a` have weakly larger `vₐ − v_b` than points selecting `b`. These three facts are
+   instances of weak monotonicity. From them `rect_ineq` gives one inequality between the four
+   thresholds on the sides of the rectangle; `rect_sorted` applies it twice, the second time with
+   the coordinates swapped, to get the identity.
 3. *Potential.* `Uₙ(w)` moves each coordinate once from a base point in `Vₙ`. By step 2,
    changing any single coordinate of `w` changes `Uₙ` by exactly the line integral
    (`potential_move`).
@@ -162,9 +167,10 @@ and they hold because values are nonnegative.
   `wₒ` over the `w ∈ Vₙ` that receive the current outcome `o`. Because this set contains `vₙₒ`, the
   paper's cap at `sup Vₙₒ` never binds for the charged outcome.
 * **Table I** uses three bidders, capacity `1`, sizes `0.4, 0.6, 0.5` and values `ε, 1, 0.5`.
-  Bidder `A` can invest `200` to raise its value to `200 + 2ε`. The paper only says `ε > 0`; the
-  instance behaves as described exactly when `ε < 148.5`, and the formal statements take
-  `0 < ε ≤ 1`. The conclusions hold for **every** payment rule making the algorithm truthful, not
+  Bidder `A` can invest `200` to raise its value to `200 + 2ε`. The paper only says `ε > 0`.
+  `ε < 148.5` is the cutoff for the satisficing rule to pack `A` and `B` before the investment and
+  only `A` after it; it is not a bound taken from the welfare figures. The formal statements take
+  `0 < ε ≤ 1`, which suffices because the paper's point is the limit `ε → 0`. The conclusions hold for **every** payment rule making the algorithm truthful, not
   only the threshold rule. Bidder `A` is packed with and without the investment, so by the taxation
   principle it pays the same price either way.
 * **"Guarantee" as "the largest β"** is stated with `IsGreatest` over `β ∈ [0, 1]`: `99/100` for
