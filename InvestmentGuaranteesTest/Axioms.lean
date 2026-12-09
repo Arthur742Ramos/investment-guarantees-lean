@@ -72,6 +72,45 @@ changes.
 /-- info: 'InvestmentGuarantees.invApprox_iff_of_truthful' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms InvestmentGuarantees.invApprox_iff_of_truthful
 
+/-- info: 'InvestmentGuarantees.SinglePlayer.rect_ineq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms InvestmentGuarantees.SinglePlayer.rect_ineq
+
+/-- info: 'InvestmentGuarantees.SinglePlayer.upset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms InvestmentGuarantees.SinglePlayer.upset
+
+/-- info: 'InvestmentGuarantees.SinglePlayer.exists_threshold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms InvestmentGuarantees.SinglePlayer.exists_threshold
+
+/-- info: 'InvestmentGuarantees.SinglePlayer.rect_J' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms InvestmentGuarantees.SinglePlayer.rect_J
+
+/-- info: 'InvestmentGuarantees.SinglePlayer.stair_move' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms InvestmentGuarantees.SinglePlayer.stair_move
+
+/-- info: 'InvestmentGuarantees.SinglePlayer.potential_move' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms InvestmentGuarantees.SinglePlayer.potential_move
+
+/-- info: 'InvestmentGuarantees.SinglePlayer.potential_eq_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms InvestmentGuarantees.SinglePlayer.potential_eq_of_le
+
+/-- info: 'InvestmentGuarantees.SinglePlayer.potential_subgrad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms InvestmentGuarantees.SinglePlayer.potential_subgrad
+
+/-- info: 'InvestmentGuarantees.SinglePlayer.exists_potential' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms InvestmentGuarantees.SinglePlayer.exists_potential
+
+/-- info: 'InvestmentGuarantees.WeaklyMonotone.wmon_choice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms InvestmentGuarantees.WeaklyMonotone.wmon_choice
+
+/-- info: 'InvestmentGuarantees.truthful_truthfulPayment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms InvestmentGuarantees.truthful_truthfulPayment
+
+/-- info: 'InvestmentGuarantees.weaklyMonotone_iff_exists_truthful' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms InvestmentGuarantees.weaklyMonotone_iff_exists_truthful
+
+/-- info: 'InvestmentGuarantees.corollary_2_11_of_weaklyMonotone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms InvestmentGuarantees.corollary_2_11_of_weaklyMonotone
+
 /-- info: 'InvestmentGuarantees.Knapsack.truthful_thresholdPayment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms InvestmentGuarantees.Knapsack.truthful_thresholdPayment
 
@@ -123,6 +162,9 @@ changes.
 /-- info: 'akllm_lemma_2_2_weaklyMonotone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms akllm_lemma_2_2_weaklyMonotone
 
+/-- info: 'akllm_lemma_2_2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms akllm_lemma_2_2
+
 /-- info: 'akllm_proposition_2_5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms akllm_proposition_2_5
 
@@ -140,6 +182,9 @@ changes.
 
 /-- info: 'akllm_corollary_2_11' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms akllm_corollary_2_11
+
+/-- info: 'akllm_corollary_2_11_weaklyMonotone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms akllm_corollary_2_11_weaklyMonotone
 
 /-- info: 'akllm_theorem_2_13' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms akllm_theorem_2_13

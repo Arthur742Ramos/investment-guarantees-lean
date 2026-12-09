@@ -40,15 +40,55 @@ example {p' : PaymentRule N O} (hW : WeaklyMonotone x) (hT : Truthful x p)
     (hT' : Truthful x p') : XCONE x p ↔ XCONE x p' :=
   xcone_iff_of_truthful hW hT hT'
 
+-- Lemma 2.2, both directions, for every problem.
+example : WeaklyMonotone x ↔ ∃ p : PaymentRule N O, Truthful x p :=
+  InvestmentGuarantees.weaklyMonotone_iff_exists_truthful
+
+-- The existence direction, with an explicit payment rule.
+example (hW : WeaklyMonotone x) : Truthful x (truthfulPayment x) := truthful_truthfulPayment hW
+
+-- Corollary 2.11 as stated in the paper: weak monotonicity is the only hypothesis.
+example (hW : WeaklyMonotone x) (h0 : 0 ≤ β) (h1 : β ≤ 1) :
+    (∃ p : PaymentRule N O, Truthful x p) ∧ ∀ p : PaymentRule N O, Truthful x p →
+      [InvApprox x p β, CertainInvApprox x p β, BoundedConfirmingExternalities x p β].TFAE :=
+  corollary_2_11_of_weaklyMonotone hW h0 h1
+
+-- The investment guarantee of a weakly monotone algorithm in the constructed mechanism.
+example (hW : WeaklyMonotone x) (h0 : 0 ≤ β) (h1 : β ≤ 1) :
+    InvApprox x (truthfulPayment x) β ↔ CertainInvApprox x (truthfulPayment x) β :=
+  invApprox_iff_certainInvApprox hW (truthful_truthfulPayment hW) h0 h1
+
+-- Single bidder: weak monotonicity on a product of intervals gives a potential.
+example {O' : Type} [Fintype O'] [DecidableEq O'] (I : O' → Set ℝ) (f : (O' → ℝ) → O')
+    (hW : SinglePlayer.WMon I f) (hI : ∀ o, (I o).OrdConnected) (hb : ∀ o, BddBelow (I o))
+    (hne : ∀ o, (I o).Nonempty) :
+    ∃ U : (O' → ℝ) → ℝ, ∀ u ∈ SinglePlayer.Box I, ∀ w ∈ SinglePlayer.Box I,
+      U u + (w (f u) - u (f u)) ≤ U w :=
+  SinglePlayer.exists_potential hW hI hb hne
+
 -- Every weakly monotone algorithm in a truthful mechanism is a 0-approximation for investment.
 example (hW : WeaklyMonotone x) (hT : Truthful x p) : InvApprox x p 0 := invApprox_zero hW hT
 
 end General
 
--- Lemma 2.2 for the knapsack problem.
+-- Lemma 2.2 for the knapsack problem (threshold payments). With both namespaces open the
+-- general and the knapsack versions share a name, so both are written qualified.
 example {N : Type} [Fintype N] [DecidableEq N] (x : Algorithm (problem N)) :
     WeaklyMonotone x ↔ ∃ p : PaymentRule N Bool, Truthful x p :=
-  weaklyMonotone_iff_exists_truthful
+  Knapsack.weaklyMonotone_iff_exists_truthful
+
+-- The general construction also applies to the knapsack problem, whose value sets include an
+-- unbounded interval (`V n true = [0, ∞)`) and a single point (`V n false = {0}`).
+example {N : Type} [Fintype N] [DecidableEq N] (T : TieBreaking N) :
+    Truthful (satisficing T) (truthfulPayment (satisficing T)) :=
+  truthful_truthfulPayment (satisficing_weaklyMonotone T)
+
+-- Corollary 2.11 with weak monotonicity only, on Table I's satisficing algorithm.
+example (T : TieBreaking (Fin 3)) {β : ℝ} (h0 : 0 ≤ β) (h1 : β ≤ 1) :
+    InvApprox (satisficing T) (truthfulPayment (satisficing T)) β ↔
+      BoundedConfirmingExternalities (satisficing T) (truthfulPayment (satisficing T)) β :=
+  ((corollary_2_11_of_weaklyMonotone (satisficing_weaklyMonotone T) h0 h1).2 _
+    (truthful_truthfulPayment (satisficing_weaklyMonotone T))).out 1 3
 
 -- The satisficing algorithm can be instantiated on Table I's three bidders.
 example : Nonempty (TieBreaking (Fin 3)) := TieBreaking.nonempty

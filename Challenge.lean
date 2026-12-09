@@ -395,6 +395,11 @@ variable {N O : Type} [Fintype N] [DecidableEq N] [Fintype O] {P : Problem N O}
 public theorem akllm_lemma_2_2_weaklyMonotone (hT : Truthful x p) : WeaklyMonotone x := by
   sorry
 
+/-- **Lemma 2.2** (Lavi, Mu'alem and Nisan 2003; Saks and Yu 2005): an algorithm is weakly
+monotone iff some payment rule makes it truthful. -/
+public theorem akllm_lemma_2_2 : WeaklyMonotone x ↔ ∃ p : PaymentRule N O, Truthful x p := by
+  sorry
+
 /-- Proposition 2.5: a `β`-approximation for investment is a `β`-approximation for
 allocation. -/
 public theorem akllm_proposition_2_5 (h : InvApprox x p β) : AllocApprox x β := by
@@ -430,6 +435,17 @@ public theorem akllm_theorem_2_10 (hW : WeaklyMonotone x) (hT : Truthful x p) (h
 public theorem akllm_corollary_2_11 (hW : WeaklyMonotone x) (hT : Truthful x p) (hβ0 : 0 ≤ β)
     (hβ1 : β ≤ 1) :
     [InvApprox x p β, CertainInvApprox x p β, BoundedConfirmingExternalities x p β].TFAE := by
+  sorry
+
+/-- **Corollary 2.11, as stated in the paper**: weak monotonicity is the only hypothesis on
+`x`. The paper defines the investment notions through "some truthful mechanism `(x, p)`"; here
+such a payment rule exists, and for every one of them the three statements are equivalent:
+`x` is a `β`-approximation for investment; `x` is a `β`-approximation for certain investment;
+`x` has `β`-bounded confirming externalities. -/
+public theorem akllm_corollary_2_11_weaklyMonotone (hW : WeaklyMonotone x) (hβ0 : 0 ≤ β)
+    (hβ1 : β ≤ 1) :
+    (∃ p : PaymentRule N O, Truthful x p) ∧ ∀ p : PaymentRule N O, Truthful x p →
+      [InvApprox x p β, CertainInvApprox x p β, BoundedConfirmingExternalities x p β].TFAE := by
   sorry
 
 /-- Theorem 2.13: XCONE and a `β`-approximation for allocation give a `β`-approximation for

@@ -22,7 +22,8 @@ Every result is stated for an algorithm `x` that is weakly monotone, together wi
 rule `p` such that `(x, p)` is truthful: the paper defines best responses (hence the investment
 guarantee) for "some truthful mechanism `(x, p)`". Weak monotonicity is implied by
 truthfulness (`Truthful.weaklyMonotone`), so the hypothesis `WeaklyMonotone x` is kept only to
-mirror the paper's statements.
+mirror the paper's statements. Corollary 2.11 with weak monotonicity as the only hypothesis is
+`InvestmentGuarantees.corollary_2_11_of_weaklyMonotone` (`InvestmentGuarantees.Implementability`).
 -/
 
 open Finset Function
