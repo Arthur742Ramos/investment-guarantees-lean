@@ -1,14 +1,27 @@
 name = "InvestmentGuarantees"
 version = "0.1.0"
 defaultTargets = ["InvestmentGuarantees"]
+testDriver = "InvestmentGuaranteesTest"
 
 [leanOptions]
+pp.unicode.fun = true
 autoImplicit = false
+relaxedAutoImplicit = false
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4"
+scope = "leanprover-community"
 rev = "v4.36.0"
 
 [[lean_lib]]
 name = "InvestmentGuarantees"
+
+[[lean_lib]]
+name = "InvestmentGuaranteesTest"
+
+# Comparator gate (not default targets): `lake comparator` with `comparator.json`.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

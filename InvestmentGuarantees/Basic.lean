@@ -4,10 +4,14 @@ Copyright (c) 2026 Arthur Freitas Ramos. Released under the Apache 2.0 license.
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Order.Interval.Set.OrdConnected
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.Basic
 
 /-!
